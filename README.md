@@ -24,8 +24,8 @@ el perfil de Electron de cada usuario, en su propio equipo.
 ## Instalar (Windows y Mac)
 
 1. Descarga el instalador de la última versión (Releases):
-   - Windows: `Office Express Setup 1.1.0.exe` — instalador NSIS.
-   - macOS: `Office Express-1.1.0.dmg` — arrastra la app a Aplicaciones.
+   - Windows: `Office Express Setup 1.1.1.exe` — instalador NSIS.
+   - macOS: `Office-Express-1.1.1-universal.dmg` — arrastra la app a Aplicaciones.
 2. Abre Office Express, toca una app e inicia sesión con tu cuenta
    de Google dentro de la app. Listo.
 
@@ -103,7 +103,9 @@ En el lanzador de escritorio abre **Gestionar apps** para agregar, editar o elim
 
 Para cambiar el icono de una app en GitHub, sube su SVG o PNG a [web/icons](web/icons/README.md) y añade `"icon_url": "icons/nombre.svg"` al objeto de esa app en [web/apps.json](web/apps.json). Haz commit en `main`: la versión web usa el JSON de su mismo origen y escritorio vuelve a consultar el catálogo remoto. El campo `icon` queda como alternativa si la imagen no carga. Al reemplazar una imagen conserva su nombre y añade `?v=2` a `icon_url` para renovar caché.
 
-El botón `⋯` junto a **+** abre Muse API Team, Muse.ai/Skiv y redes sociales; estas mismas redes aparecen también como mosaicos en la sección **Redes sociales**. Incluye el control de **modo nocturno**, que se recuerda en el equipo o navegador actual. Muse.ai cambió su nombre a Skiv según el [anuncio del servicio](https://skiv.com/blog/muse-ai-is-now-skiv).
+El botón **Muse** junto a **+** abre la barra lateral con `https://muse.ai/`. El botón `⋯` junto a **+** ofrece enlaces opcionales a Muse API Team y redes sociales; estas mismas redes aparecen también como mosaicos en la sección **Redes sociales**. El catálogo también incluye Muse API Team como acceso web. Ese mosaico abre su sitio, pero no configura por sí mismo autenticación ni conexión con una API de Muse. En la comprobación de esta sesión el sitio respondió HTTP 200; eso confirma disponibilidad web, no acceso autenticado.
+
+La sección **Routicket** incluye accesos a Routicket Play, UrbanaTV, Innovision TV, el mapa de lugares y la cuponera de promociones. Las URLs de UrbanaTV, Innovision, mapa y cuponera respondieron correctamente al comprobarlas. Routicket Play usa su Worker documentado, que respondió correctamente; el dominio Vercel alternativo devolvió 404. También se incluye Smallpdf para firmar PDFs en la sección **Productividad**.
 
 El indicador de conexión permite reintentar con **Actualizar apps** y se vuelve a comprobar cuando regresa la conexión. El preloader mantiene la marca y la barra de progreso visibles durante 4 segundos.
 

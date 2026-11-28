@@ -25,12 +25,14 @@
     <button id="btnHome" class="navbtn" type="button" aria-label="Inicio">⌂</button>
     <input id="addressBar" class="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" aria-label="Dirección web o búsqueda" placeholder="Escribe una dirección web o busca…" value="Office Express — tus apps de Google en un solo lugar">
     <button id="btnNewTab" class="navbtn primary" type="button" aria-label="Nueva pestaña">＋</button>
+    <button id="btnMuseSidebar" class="navbtn muse-sidebar-toggle" type="button" aria-label="Abrir Muse en el panel lateral" aria-pressed="false">Muse</button>
+    <button id="btnMuseShare" class="navbtn muse-share-button" type="button" aria-label="Copiar la URL actual para Muse" title="Copiar URL para pegarla en Muse" hidden>↗</button>
     <div class="quick-menu-wrap">
       <button id="btnQuickMenu" class="navbtn quick-menu-button" type="button" aria-label="Abrir menú de Muse y redes sociales" aria-haspopup="true" aria-expanded="false">⋯</button>
       <div class="quick-menu" id="quickMenu" hidden>
         <strong>Muse</strong>
         <button type="button" data-external-url="https://muse-api-team.vercel.app/">Muse API Team</button>
-        <button type="button" data-external-url="https://skiv.com/">Muse.ai · Skiv</button>
+        <button type="button" data-external-url="https://muse.ai/">Muse.ai</button>
         <strong>Redes sociales</strong>
         <button type="button" data-external-url="https://www.facebook.com/">Facebook</button>
         <button type="button" data-external-url="https://www.instagram.com/">Instagram</button>
@@ -38,11 +40,32 @@
         <button type="button" data-external-url="https://www.tiktok.com/">TikTok</button>
         <button type="button" data-external-url="https://www.linkedin.com/">LinkedIn</button>
         <button type="button" data-external-url="https://x.com/">X</button>
+        <strong>Marketing y análisis</strong>
+        <button type="button" data-external-url="https://business.facebook.com/latest/home">Meta Business Suite</button>
+        <button type="button" data-external-url="https://analytics.google.com/analytics/web/">Google Analytics</button>
+        <strong>IA y asistentes</strong>
+        <button type="button" data-external-url="https://chatgpt.com/">ChatGPT</button>
+        <button type="button" data-external-url="https://claude.ai/new">Claude</button>
+        <strong>Comunicación</strong>
+        <button type="button" data-external-url="https://discord.com/app">Discord</button>
+        <button type="button" data-external-url="https://web.telegram.org/">Telegram Web</button>
+        <button type="button" data-external-url="https://web.whatsapp.com/">WhatsApp Web</button>
+        <strong>Pagos y archivos</strong>
+        <button type="button" data-external-url="https://dashboard.stripe.com/">Stripe</button>
+        <button type="button" data-external-url="https://www.mercadopago.com.mx/">Mercado Pago</button>
+        <button type="button" data-external-url="https://www.paypal.com/signin">PayPal</button>
+        <button type="button" data-external-url="https://mega.nz/">MEGA</button>
+        <button type="button" data-external-url="https://www.dropbox.com/">Dropbox</button>
+        <strong>Juegos Routicket</strong>
+        <button type="button" data-external-url="https://rtk-games.vercel.app/">RTK Games</button>
+        <button type="button" data-external-url="https://rtk-games.vercel.app/game/08/formydog/">Formy Dog</button>
         <button type="button" id="themeToggle" class="theme-menu-toggle" aria-pressed="false">Activar modo nocturno</button>
       </div>
     </div>
   </nav>
 </header>
+
+<div class="muse-share-notice" id="museShareNotice" role="status" aria-live="polite"></div>
 
 <main class="home" id="homeView">
   <section class="hero">
@@ -79,7 +102,8 @@
     </div>
   </section>
 
-  <section class="tiles" id="tiles" aria-label="Apps de Google"></section>
+  <nav class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorías de aplicaciones"></nav>
+  <section class="tiles" id="tiles" aria-label="Apps disponibles"></section>
 
   <footer class="home-foot">
     <p>¿Primera vez? Toca una app e inicia sesión con tu cuenta de Google dentro de la app. No guardamos tu contraseña: la sesión vive en tu equipo.</p>

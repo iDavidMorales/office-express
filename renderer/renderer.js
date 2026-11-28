@@ -107,6 +107,7 @@ const ICONS = {
 };
 
 const tilesEl = document.getElementById('tiles');
+const categoryTabsEl = document.getElementById('categoryTabs');
 const tabstripEl = document.getElementById('tabstrip');
 const homeView = document.getElementById('homeView');
 const addressBar = document.getElementById('addressBar');
@@ -115,6 +116,9 @@ const btnForward = document.getElementById('btnForward');
 const btnReload = document.getElementById('btnReload');
 const btnHome = document.getElementById('btnHome');
 const btnNewTab = document.getElementById('btnNewTab');
+const btnMuseSidebar = document.getElementById('btnMuseSidebar');
+const btnMuseShare = document.getElementById('btnMuseShare');
+const museShareNotice = document.getElementById('museShareNotice');
 const quickMenu = document.getElementById('quickMenu');
 const btnQuickMenu = document.getElementById('btnQuickMenu');
 const catalogManagerPanel = document.getElementById('catalogManagerPanel');
@@ -253,11 +257,50 @@ function importCatalogFile(file) {
 }
 
 let activeIsHome = true;
+let selectedCategory = 'Todas';
+btnMuseSidebar.addEventListener('click', () => window.officeExpress.toggleMusePanel());
+btnMuseShare.addEventListener('click', async () => {
+  try {
+    const result = await window.officeExpress.shareCurrentUrl();
+    museShareNotice.textContent = result && result.ok
+      ? `URL copiada: ${result.url} · pégala en la conversación de Muse.`
+      : 'Abre una página web antes de compartir su URL con Muse.';
+  } catch (_) { museShareNotice.textContent = 'No se pudo copiar la URL actual.'; }
+  museShareNotice.classList.add('is-visible');
+  window.clearTimeout(museShareNotice.hideTimer);
+  museShareNotice.hideTimer = window.setTimeout(() => museShareNotice.classList.remove('is-visible'), 4200);
+});
+window.officeExpress.onMusePanelState(({ open }) => {
+  document.body.classList.toggle('muse-panel-open', open);
+  homeView.classList.toggle('muse-open', open);
+  btnMuseSidebar.setAttribute('aria-pressed', String(open));
+  btnMuseSidebar.setAttribute('aria-label', open ? 'Cerrar panel de Muse' : 'Abrir Muse en el panel lateral');
+  btnMuseSidebar.textContent = open ? 'Muse ×' : 'Muse';
+  btnMuseShare.hidden = !open;
+});
+
+function renderCategoryTabs() {
+  const counts = new Map();
+  APPS.forEach((app) => { const section = String(app.section || 'Aplicaciones').trim() || 'Aplicaciones'; counts.set(section, (counts.get(section) || 0) + 1); });
+  const categories = ['Todas', ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'es'))];
+  if (!categories.includes(selectedCategory)) selectedCategory = 'Todas';
+  categoryTabsEl.replaceChildren();
+  categories.forEach((category) => {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'category-tab'; tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', String(category === selectedCategory));
+    tab.textContent = `${category} · ${category === 'Todas' ? APPS.length : counts.get(category)}`;
+    tab.addEventListener('click', () => { selectedCategory = category; renderTiles(); });
+    categoryTabsEl.appendChild(tab);
+  });
+}
 
 function renderTiles() {
+  renderCategoryTabs();
   tilesEl.innerHTML = '';
   const sections = new Map();
-  for (const app of APPS) {
+  const visibleApps = selectedCategory === 'Todas' ? APPS : APPS.filter((app) => (String(app.section || 'Aplicaciones').trim() || 'Aplicaciones') === selectedCategory);
+  for (const app of visibleApps) {
     const sectionName = String(app.section || 'Aplicaciones').trim() || 'Aplicaciones';
     if (!sections.has(sectionName)) {
       const section = document.createElement('section');
@@ -290,7 +333,7 @@ function renderTiles() {
     sections.get(sectionName).appendChild(b);
   }
   const meta = document.getElementById('appsMeta');
-  if (meta) meta.textContent = `${APPS.length} accesos · ${sections.size} secciones`;
+  if (meta) meta.textContent = `${APPS.length} accesos · ${new Set(APPS.map((app) => app.section)).size} categorías`;
 }
 
 async function refreshCatalog() {

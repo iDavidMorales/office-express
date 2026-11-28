@@ -17,6 +17,9 @@ contextBridge.exposeInMainWorld('officeExpress', {
   openExternal: (url) => ipcRenderer.send('open-external', url),
   navigate: (url) => ipcRenderer.send('navigate', url),
   loadCatalog: () => ipcRenderer.invoke('apps:load-catalog'),
+  toggleMusePanel: () => ipcRenderer.send('muse:toggle-panel'),
+  shareCurrentUrl: () => ipcRenderer.invoke('muse:share-current-url'),
   onTabs: (cb) => ipcRenderer.on('tabs-updated', (_e, data) => cb(data)),
-  onNavState: (cb) => ipcRenderer.on('nav-state', (_e, data) => cb(data))
+  onNavState: (cb) => ipcRenderer.on('nav-state', (_e, data) => cb(data)),
+  onMusePanelState: (cb) => ipcRenderer.on('muse-panel-state', (_e, data) => cb(data))
 });

@@ -129,12 +129,31 @@ const ICONS = {
 };
 
 const tilesEl = document.getElementById('tiles');
+const categoryTabsEl = document.getElementById('categoryTabs');
+let selectedCategory = 'Todas';
+function renderCategoryTabs() {
+  const counts = new Map();
+  APPS.forEach((app) => { const section = String(app.section || 'Aplicaciones').trim() || 'Aplicaciones'; counts.set(section, (counts.get(section) || 0) + 1); });
+  const categories = ['Todas', ...Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'es'))];
+  if (!categories.includes(selectedCategory)) selectedCategory = 'Todas';
+  categoryTabsEl.replaceChildren();
+  categories.forEach((category) => {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.className = 'category-tab'; tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', String(category === selectedCategory));
+    tab.textContent = `${category} · ${category === 'Todas' ? APPS.length : counts.get(category)}`;
+    tab.addEventListener('click', () => { selectedCategory = category; renderCatalog(APPS); });
+    categoryTabsEl.appendChild(tab);
+  });
+}
 function renderCatalog(apps) {
   APPS = normalizeCatalog(apps);
   if (!APPS.length) return false;
+  renderCategoryTabs();
   tilesEl.replaceChildren();
   const sectionGrids = new Map();
-  for (const app of APPS) {
+  const visibleApps = selectedCategory === 'Todas' ? APPS : APPS.filter((app) => (String(app.section || 'Aplicaciones').trim() || 'Aplicaciones') === selectedCategory);
+  for (const app of visibleApps) {
     const sectionName = String(app.section || 'Aplicaciones').trim() || 'Aplicaciones';
     if (!sectionGrids.has(sectionName)) {
       const section = document.createElement('section');
@@ -168,7 +187,7 @@ function renderCatalog(apps) {
     sectionGrids.get(sectionName).appendChild(link);
   }
   const appsMeta = document.getElementById('appsMeta');
-  if (appsMeta) appsMeta.textContent = `${APPS.length} accesos · ${sectionGrids.size} secciones`;
+  if (appsMeta) appsMeta.textContent = `${APPS.length} accesos · ${new Set(APPS.map((app) => app.section)).size} categorías`;
   return true;
 }
 

@@ -7,7 +7,7 @@
  *   Electron del usuario y no se pierde al cerrar la app.
  * - Sin login propio y sin guardar contraseñas en la app.
  */
-const { app, BrowserWindow, BrowserView, ipcMain, session, shell, net } = require('electron');
+const { app, BrowserWindow, BrowserView, ipcMain, session, shell, net, clipboard } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -128,7 +128,9 @@ function configureGoogleSession() {
 }
 
 // Altura (px) de la barra superior táctil (pestañas + navegación).
-const CHROME_HEIGHT = 128;
+const CHROME_HEIGHT = 94;
+const MUSE_PANEL_WIDTH = 320;
+const MUSE_URL = 'https://muse.ai/';
 
 app.setName('Office Express');
 if (process.platform === 'win32') app.setAppUserModelId('com.routicket.officeexpress');
@@ -138,6 +140,8 @@ let tabs = []; // { id, title, url, view|null, isHome }
 let activeTabId = null;
 let tabSeq = 0;
 let homeReady = false;
+let museView = null;
+let musePanelOpen = false;
 
 function allowedInApp(url) {
   try {
@@ -147,6 +151,32 @@ function allowedInApp(url) {
       || host === 'googleusercontent.com' || host.endsWith('.googleusercontent.com')
       // Muse API Team (baúl): sus enlaces se quedan dentro de la app.
       || host === 'muse-api-team.vercel.app'
+      || host === 'muse.ai' || host.endsWith('.muse.ai')
+      || host === 'facebook.com' || host.endsWith('.facebook.com')
+      || host === 'instagram.com' || host.endsWith('.instagram.com')
+      || host === 'youtube.com' || host.endsWith('.youtube.com')
+      || host === 'tiktok.com' || host.endsWith('.tiktok.com')
+      || host === 'linkedin.com' || host.endsWith('.linkedin.com')
+      || host === 'x.com' || host.endsWith('.x.com')
+      || host === 'stripe.com' || host.endsWith('.stripe.com')
+      || host === 'mercadopago.com' || host.endsWith('.mercadopago.com')
+      || host === 'mercadopago.com.mx' || host.endsWith('.mercadopago.com.mx')
+      || host === 'paypal.com' || host.endsWith('.paypal.com')
+      || host === 'rtk-games.vercel.app'
+      // Aplicaciones del ecosistema Routicket.
+      || host === 'routicket.com' || host.endsWith('.routicket.com')
+      || host === 'routicket-play-app.xupplier.workers.dev'
+      || host === 'urbanatv.vercel.app'
+      || host === 'innovision-tv.vercel.app'
+      || host === 'discord.com' || host.endsWith('.discord.com')
+      || host === 'claude.ai' || host.endsWith('.claude.ai')
+      || host === 'anthropic.com' || host.endsWith('.anthropic.com')
+      || host === 'chatgpt.com' || host.endsWith('.chatgpt.com')
+      || host === 'openai.com' || host.endsWith('.openai.com')
+      || host === 'telegram.org' || host.endsWith('.telegram.org')
+      || host === 'whatsapp.com' || host.endsWith('.whatsapp.com')
+      || host === 'mega.nz' || host.endsWith('.mega.nz')
+      || host === 'dropbox.com' || host.endsWith('.dropbox.com')
       // Herramientas creativas añadidas al lanzador.
       || host === 'canva.com' || host.endsWith('.canva.com')
       || host === 'capcut.com' || host.endsWith('.capcut.com')
@@ -191,10 +221,11 @@ function sendTabs() {
 function layoutViews() {
   if (!win || win.isDestroyed()) return;
   const bounds = win.getContentBounds();
+  const sidebarWidth = musePanelOpen ? Math.min(MUSE_PANEL_WIDTH, Math.floor(bounds.width * 0.48)) : 0;
   const content = {
     x: 0,
     y: CHROME_HEIGHT,
-    width: bounds.width,
+    width: Math.max(320, bounds.width - sidebarWidth),
     height: Math.max(0, bounds.height - CHROME_HEIGHT)
   };
   for (const t of tabs) {
@@ -207,6 +238,47 @@ function layoutViews() {
       }
     }
   }
+  if (musePanelOpen && museView && win.getBrowserViews().includes(museView)) {
+    museView.setBounds({
+      x: content.width,
+      y: CHROME_HEIGHT,
+      width: sidebarWidth,
+      height: content.height
+    });
+    museView.setAutoResize({ height: true });
+  }
+}
+
+function ensureMuseView() {
+  if (museView) return museView;
+  museView = new BrowserView({
+    webPreferences: {
+      partition: PARTITION,
+      contextIsolation: true,
+      sandbox: true,
+      preload: path.join(__dirname, 'google-identity-preload.js')
+    }
+  });
+  museView.webContents.setWindowOpenHandler(({ url }) => {
+    if (allowedInApp(url)) createTab(url);
+    else shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  museView.webContents.loadURL(MUSE_URL).catch(() => {});
+  return museView;
+}
+
+function setMusePanelOpen(open) {
+  musePanelOpen = Boolean(open);
+  if (!win || win.isDestroyed()) return;
+  if (musePanelOpen) {
+    const view = ensureMuseView();
+    if (!win.getBrowserViews().includes(view)) win.addBrowserView(view);
+  } else if (museView && win.getBrowserViews().includes(museView)) {
+    win.removeBrowserView(museView);
+  }
+  layoutViews();
+  win.webContents.send('muse-panel-state', { open: musePanelOpen });
 }
 
 function sendNavState(tab) {
@@ -420,6 +492,14 @@ app.on('window-all-closed', () => {
 
 ipcMain.on('renderer-ready', () => { homeReady = true; });
 ipcMain.handle('apps:load-catalog', () => loadAppsCatalog());
+ipcMain.on('muse:toggle-panel', () => setMusePanelOpen(!musePanelOpen));
+ipcMain.handle('muse:share-current-url', () => {
+  const active = tabs.find((tab) => tab.id === activeTabId);
+  const url = active && active.view ? active.view.webContents.getURL() : '';
+  if (!/^https?:\/\//i.test(url)) return { ok: false, reason: 'no-page' };
+  clipboard.writeText(url);
+  return { ok: true, url, title: active.view.webContents.getTitle() || '' };
+});
 ipcMain.on('navigate', (_e, rawAddress) => {
   const url = resolveAddress(rawAddress);
   if (!url) return;

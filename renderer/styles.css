@@ -408,3 +408,119 @@ html[data-theme="dark"] .quick-menu button,html[data-theme="dark"] .quick-menu a
 html[data-theme="dark"] .quick-menu button:hover,html[data-theme="dark"] .quick-menu a:hover { background:#223950; }
 html[data-theme="dark"] .quick-menu .theme-menu-toggle { border-color:#344a63; color:#80e3e3; }
 html[data-theme="dark"] .address { color:var(--ink); }
+
+.muse-sidebar-toggle { width:auto; min-width:68px; padding:0 13px; background:linear-gradient(135deg,#3b2788,#7352d6); color:#fff; font-size:15px; font-weight:800; }
+.muse-sidebar-toggle[aria-pressed="true"] { background:#ffb347; color:#0e1a2b; }
+.muse-share-button { width:44px; height:44px; border-radius:13px; background:#d9ffff; color:#075985; font-size:22px; font-weight:800; }
+.muse-share-button[hidden] { display:none; }
+.home.muse-open { margin-right:min(380px,48vw); border-top-right-radius:0; border-bottom-right-radius:0; }
+.muse-share-notice { position:fixed; z-index:500; right:16px; bottom:16px; max-width:min(460px,calc(100vw - 32px)); padding:12px 16px; border:1px solid #8adfdf; border-radius:14px; background:#102a3a; color:#fff; font-size:13px; font-weight:700; opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .18s ease,transform .18s ease; }
+.muse-share-notice.is-visible { opacity:1; transform:translateY(0); }
+html[data-theme="dark"] .muse-share-notice { background:#223950; border-color:#4adede; }
+@media(max-width:960px) {
+  .muse-sidebar-toggle { min-width:48px; width:48px; padding:0; font-size:12px; }
+  .muse-share-button { width:42px; }
+}
+
+.category-tabs { display:flex; gap:8px; margin:0 0 22px; padding:6px 2px 10px; overflow-x:auto; scrollbar-width:thin; scroll-snap-type:x proximity; }
+.category-tab { flex:0 0 auto; min-height:40px; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:var(--tile); color:var(--muted); font:inherit; font-size:13px; font-weight:800; white-space:nowrap; cursor:pointer; scroll-snap-align:start; transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease; }
+.category-tab:hover { border-color:var(--accent); color:var(--ink); transform:translateY(-1px); }
+.category-tab[aria-selected="true"] { border-color:#0f6b70; background:#0f6b70; color:#fff; box-shadow:0 5px 14px rgba(15,107,112,.2); }
+.category-tab:focus-visible { outline:3px solid var(--accent-2); outline-offset:2px; }
+html[data-theme="dark"] .category-tab { background:#17283d; color:#c0ccda; border-color:#344a63; }
+html[data-theme="dark"] .category-tab[aria-selected="true"] { background:#167b80; color:#fff; border-color:#35a9a9; }
+
+/* Compacto: prioriza el área de contenido y mantiene controles legibles. */
+:root { --radius:16px; --tap:42px; }
+.chrome { padding:5px 10px 0; }
+.tabstrip { min-height:40px; gap:6px; }
+.tab { min-width:118px; max-width:210px; min-height:34px; padding:4px 6px 4px 10px; gap:6px; border-radius:10px 10px 0 0; font-size:13px; }
+.tab .tab-close { width:30px; height:30px; font-size:18px; }
+.navbar { min-height:49px; gap:7px; padding:3px 0 5px; }
+.navbtn { width:40px; height:40px; border-radius:12px; font-size:20px; }
+.navbtn.primary { font-size:24px; }
+.address { min-height:40px; padding:0 11px; border-radius:12px; font-size:14px; }
+.quick-menu-button { width:40px; height:40px; font-size:23px; }
+.muse-sidebar-toggle { min-width:56px; width:auto; height:40px; padding:0 10px; border-radius:12px; font-size:12px; }
+.muse-share-button { width:38px; height:38px; border-radius:11px; font-size:18px; }
+.home { padding:20px clamp(14px, 3vw, 34px) 26px; border-radius:20px 20px 0 0; }
+.hero { gap:14px; margin-bottom:17px; }
+.hero-logo { width:66px; height:66px; border-radius:16px; }
+.hero h1 { margin-bottom:4px; font-size:clamp(23px,3vw,31px); }
+.hero p { max-width:560px; font-size:14px; line-height:1.4; }
+.hero-meta { margin-top:6px; font-size:11px; }
+.catalog-tools { gap:7px; margin-top:8px; }
+.network-status { min-height:30px; padding:5px 9px; gap:6px; font-size:10px; }
+.status-dot { width:7px; height:7px; flex-basis:7px; }
+.refresh-btn { min-height:32px; gap:6px; padding:6px 10px; border-radius:10px; font-size:11px; }
+.refresh-btn svg { width:14px; height:14px; }
+.catalog-manager { margin-bottom:16px; padding:13px; border-radius:15px; }
+.manager-heading h2 { font-size:15px; }
+.manager-heading p { font-size:11px; }
+.manager-panel { margin-top:11px; }
+.app-editor-form { gap:9px; padding:11px; border-radius:12px; }
+.app-editor-form label { gap:4px; font-size:10px; }
+.app-editor-form input,.app-editor-form select { min-height:34px; padding:6px 8px; border-radius:8px; font-size:12px; }
+.manager-toolbar { gap:8px; margin:10px 0; font-size:10px; }
+.manager-toolbar>div { gap:5px; }
+.managed-app-list { gap:6px; }
+.managed-app-list li { gap:9px; padding:7px 9px; border-radius:9px; }
+.managed-app-summary strong { font-size:12px; }
+.managed-app-summary small { font-size:10px; }
+.managed-app-actions .refresh-btn,.manager-toolbar .refresh-btn,.editor-actions .refresh-btn { min-height:29px; padding:5px 8px; font-size:10px; }
+.category-tabs { position:sticky; top:0; z-index:12; gap:6px; margin:0 0 14px; padding:6px 0 8px; background:var(--panel); }
+.category-tab { min-height:32px; padding:7px 10px; font-size:11px; }
+.app-section { margin-bottom:18px; }
+.app-section-title { margin-bottom:8px; font-size:14px; }
+.app-grid { grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:11px; }
+.tile { min-height:132px; min-width:0; gap:8px; padding:13px 9px; border-radius:14px; }
+.tile .tile-icon { width:48px; height:48px; border-radius:13px; font-size:25px; }
+.tile .tile-icon svg { width:29px; height:29px; }
+.tile-custom-icon { width:38px; height:38px; }
+.tile .tile-name { font-size:15px; line-height:1.15; }
+.tile .tile-desc { font-size:11px; line-height:1.28; }
+.home-foot { margin-top:18px; padding:13px 14px; border-radius:14px; font-size:13px; line-height:1.45; }
+.web-note { margin-top:12px; padding:13px 14px; border-radius:14px; font-size:13px; line-height:1.45; }
+.brand-credit { font-size:10px!important; }
+.preloader { padding:16px; }
+.preloader-card { width:min(100%,310px); gap:7px; padding:21px 19px 17px; border-radius:20px; }
+.preloader-card img { width:58px; height:58px; border-radius:15px; }
+.preloader-card strong { font-size:18px; }
+.preloader-card span,.preloader-card small { font-size:11px; }
+.progress-track { height:7px; margin-top:6px; }
+.quick-menu:not([hidden]) { width:min(238px,calc(100vw - 20px)); max-height:min(72vh,480px); gap:2px; padding:7px; border-radius:13px; }
+.quick-menu strong { padding:6px 8px 2px; font-size:9px; }
+.quick-menu button,.quick-menu a { min-height:31px; padding:7px 8px; border-radius:8px; font-size:12px; }
+.quick-menu .theme-menu-toggle { margin-top:3px; }
+.home.muse-open { margin-right:min(320px,44vw); }
+.muse-share-notice { right:10px; bottom:10px; padding:9px 12px; border-radius:11px; font-size:11px; }
+@media(max-width:760px) {
+  .chrome { padding:4px 7px 0; }
+  .tabstrip { min-height:36px; }
+  .tab { min-width:100px; font-size:12px; }
+  .navbar { gap:5px; }
+  .navbtn { width:36px; height:36px; border-radius:10px; }
+  .quick-menu-button { width:36px; height:36px; }
+  .muse-sidebar-toggle { min-width:44px; width:44px; height:36px; padding:0; font-size:10px; }
+  .muse-share-button { width:34px; height:34px; }
+  .home { padding:16px 12px 22px; }
+  .hero { gap:11px; margin-bottom:13px; }
+  .hero-logo { width:54px; height:54px; border-radius:13px; }
+  .hero h1 { font-size:22px; }
+  .hero p { font-size:12px; }
+  .app-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .tile { min-height:118px; gap:6px; padding:10px 6px; }
+  .tile .tile-icon { width:42px; height:42px; border-radius:12px; }
+  .tile-custom-icon { width:34px; height:34px; }
+  .tile .tile-name { font-size:13px; }
+  .tile .tile-desc { font-size:10px; }
+  .category-tabs { margin-bottom:10px; }
+  .category-tab { min-height:30px; padding:6px 9px; font-size:10px; }
+  .home.muse-open { margin-right:min(320px,42vw); }
+}
+@media(max-width:480px) {
+  .address { font-size:12px; padding:0 8px; }
+  .navbar { gap:4px; }
+  .muse-sidebar-toggle { min-width:38px; width:38px; font-size:9px; }
+  .home.muse-open { margin-right:0; }
+}
