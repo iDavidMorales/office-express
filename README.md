@@ -109,6 +109,8 @@ La sección **Routicket** incluye accesos a Routicket Play, UrbanaTV, Innovision
 
 El indicador de conexión permite reintentar con **Actualizar apps** y se vuelve a comprobar cuando regresa la conexión. El preloader mantiene la marca y la barra de progreso visibles durante 4 segundos.
 
+La interfaz del lanzador usa una barra superior inspirada en Office y se adapta a tablet y móvil. En pantallas estrechas, los controles pasan a filas y `⋯` abre un menú inferior de accesos. La navegación y categorías usan un subconjunto local de Font Awesome 5; el archivo de fuente se incluye en el paquete de escritorio, sin depender de CDN.
+
 En la app de escritorio puedes escribir una URL o una búsqueda en la barra superior y presionar **Enter** para navegar en la pestaña activa.
 
 Créditos de la app: **David Morales · [www.routicket.com](https://www.routicket.com) · +52 984 266 5680 · xupplier@gmail.com · contacto@routicket.com**.

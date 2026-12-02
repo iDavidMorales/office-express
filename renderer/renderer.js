@@ -148,7 +148,23 @@ btnQuickMenu.addEventListener('click', () => {
   quickMenu.hidden = !quickMenu.hidden;
   btnQuickMenu.setAttribute('aria-expanded', String(!quickMenu.hidden));
 });
+document.getElementById('btnCloseQuickMenu').addEventListener('click', () => {
+  quickMenu.hidden = true;
+  btnQuickMenu.setAttribute('aria-expanded', 'false');
+});
+const quickMenuIcons = [
+  [/muse/, 'magic'], [/facebook|instagram|youtube|tiktok|linkedin|x\.com/, 'share-alt'],
+  [/analytics|business/, 'chart-line'], [/chatgpt|claude/, 'robot'],
+  [/discord|telegram|whatsapp/, 'comments'], [/stripe|mercadopago|paypal/, 'wallet'],
+  [/mega|dropbox/, 'folder-open'], [/formydog/, 'paw'], [/rtk-games/, 'puzzle-piece']
+];
 quickMenu.querySelectorAll('[data-external-url]').forEach((button) => {
+  const rule = quickMenuIcons.find(([pattern]) => pattern.test(button.dataset.externalUrl));
+  const icon = document.createElement('i');
+  icon.className = `fas fa-${rule ? rule[1] : 'external-link-alt'}`;
+  icon.setAttribute('aria-hidden', 'true');
+  button.prepend(icon);
+  button.classList.add('quick-menu-item');
   button.addEventListener('click', () => {
     window.officeExpress.openExternal(button.dataset.externalUrl);
     quickMenu.hidden = true;
@@ -289,10 +305,25 @@ function renderCategoryTabs() {
     const tab = document.createElement('button');
     tab.type = 'button'; tab.className = 'category-tab'; tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-selected', String(category === selectedCategory));
-    tab.textContent = `${category} · ${category === 'Todas' ? APPS.length : counts.get(category)}`;
+    const icon = document.createElement('i');
+    icon.className = `fas fa-${category === 'Todas' ? 'th-large' : categoryIcon(category)}`;
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.textContent = `${category} · ${category === 'Todas' ? APPS.length : counts.get(category)}`;
+    tab.append(icon, label);
     tab.addEventListener('click', () => { selectedCategory = category; renderTiles(); });
     categoryTabsEl.appendChild(tab);
   });
+}
+
+function categoryIcon(value) {
+  const name = String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/product|office|trabajo/.test(name)) return 'briefcase';
+  if (/social|comunic|marketing/.test(name)) return 'comments';
+  if (/juego|game|routicket/.test(name)) return 'puzzle-piece';
+  if (/archivo|drive|almacen/.test(name)) return 'folder-open';
+  if (/muse|ia|inteligencia/.test(name)) return 'brain';
+  return 'layer-group';
 }
 
 function renderTiles() {
@@ -307,7 +338,10 @@ function renderTiles() {
       section.className = 'app-section';
       const heading = document.createElement('h2');
       heading.className = 'app-section-title';
-      heading.textContent = sectionName;
+      const sectionIcon = document.createElement('i');
+      sectionIcon.className = `fas fa-${categoryIcon(sectionName)}`;
+      sectionIcon.setAttribute('aria-hidden', 'true');
+      heading.append(sectionIcon, document.createTextNode(sectionName));
       const grid = document.createElement('div');
       grid.className = 'app-grid';
       section.append(heading, grid);

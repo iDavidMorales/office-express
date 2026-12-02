@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Office Express</title>
+<link rel="stylesheet" href="fontawesome-subset.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,17 +20,18 @@
 <header class="chrome">
   <div class="tabstrip" id="tabstrip" role="tablist" aria-label="Pestañas"></div>
   <nav class="navbar" aria-label="Navegación">
-    <button id="btnBack" class="navbtn" type="button" aria-label="Atrás">←</button>
-    <button id="btnForward" class="navbtn" type="button" aria-label="Adelante">→</button>
-    <button id="btnReload" class="navbtn" type="button" aria-label="Recargar">↻</button>
-    <button id="btnHome" class="navbtn" type="button" aria-label="Inicio">⌂</button>
+    <button id="btnBack" class="navbtn" type="button" aria-label="Atrás" title="Atrás"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+    <button id="btnForward" class="navbtn" type="button" aria-label="Adelante" title="Adelante"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    <button id="btnReload" class="navbtn" type="button" aria-label="Recargar" title="Recargar"><i class="fas fa-sync-alt" aria-hidden="true"></i></button>
+    <button id="btnHome" class="navbtn" type="button" aria-label="Inicio" title="Inicio"><i class="fas fa-home" aria-hidden="true"></i></button>
     <input id="addressBar" class="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" aria-label="Dirección web o búsqueda" placeholder="Escribe una dirección web o busca…" value="Office Express — tus apps de Google en un solo lugar">
-    <button id="btnNewTab" class="navbtn primary" type="button" aria-label="Nueva pestaña">＋</button>
+    <button id="btnNewTab" class="navbtn primary" type="button" aria-label="Nueva pestaña" title="Nueva pestaña"><i class="fas fa-plus" aria-hidden="true"></i></button>
     <button id="btnMuseSidebar" class="navbtn muse-sidebar-toggle" type="button" aria-label="Abrir Muse en el panel lateral" aria-pressed="false">Muse</button>
-    <button id="btnMuseShare" class="navbtn muse-share-button" type="button" aria-label="Copiar la URL actual para Muse" title="Copiar URL para pegarla en Muse" hidden>↗</button>
+    <button id="btnMuseShare" class="navbtn muse-share-button" type="button" aria-label="Copiar la URL actual para Muse" title="Copiar URL para pegarla en Muse" hidden><i class="fas fa-share" aria-hidden="true"></i></button>
     <div class="quick-menu-wrap">
-      <button id="btnQuickMenu" class="navbtn quick-menu-button" type="button" aria-label="Abrir menú de Muse y redes sociales" aria-haspopup="true" aria-expanded="false">⋯</button>
+      <button id="btnQuickMenu" class="navbtn quick-menu-button" type="button" aria-label="Abrir menú de apps y sitios" title="Apps y sitios" aria-haspopup="true" aria-expanded="false"><i class="fas fa-th-large" aria-hidden="true"></i></button>
       <div class="quick-menu" id="quickMenu" hidden>
+        <div class="quick-menu-head"><strong>Apps y accesos</strong><button id="btnCloseQuickMenu" type="button" aria-label="Cerrar menú" title="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button></div>
         <strong>Muse</strong>
         <button type="button" data-external-url="https://muse-api-team.vercel.app/">Muse API Team</button>
         <button type="button" data-external-url="https://muse.ai/">Muse.ai</button>
